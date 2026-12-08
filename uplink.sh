@@ -26,7 +26,7 @@ DIM='\033[2m'
 NC='\033[0m'                # Reset
 
 # --- CONFIGURATION ---
-PAYLOAD_URL="${PAYLOAD_URL:-https://raw.githubusercontent.com/muditkumarprajapati/ArixByte-Cloud/main/dashboard.sh}"
+PAYLOAD_URL="${PAYLOAD_URL:-https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudit/main/dashboard.sh}"
 VERSION="v1.0.0"
 SYSTEM_CODENAME="ARIX-HYPERION"
 
