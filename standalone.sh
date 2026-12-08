@@ -3544,7 +3544,7 @@ manage_arixshield_lite() {
             1)
                 require_root || continue
                 echo -e "\n${P1}⚙ Installing ArixShield Lite (XDP/eBPF)...${NC}"
-                bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/arixshield-lite/main/install.sh) || true
+                bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/arixshield-lite/main/install.sh) --install || true
                 read -rp "Press [Enter] to continue..."
                 ;;
             2)
