@@ -68,11 +68,17 @@ bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudi
 
 ## 💻 Supported Operating Systems
 
-| Family | Supported Releases |
-| :--- | :--- |
-| **Ubuntu** | `24.04 LTS` (Noble) · `22.04 LTS` (Jammy) · `20.04 LTS` (Focal) |
-| **Debian** | `13` (Trixie) · `12` (Bookworm) · `11` (Bullseye) |
-| **AlmaLinux / Rocky / RHEL** | `9` · `8` |
+Full auto-detection for both `apt` (Debian/Ubuntu) and `dnf` (Enterprise Linux) environments on **`x86_64` (`amd64`)** and **`aarch64` (`arm64`)**:
+
+| Operating System | Supported Versions | Package Manager | Status |
+| :--- | :--- | :--- | :--- |
+| **Ubuntu** | `24.04 LTS` (Noble Numbat) · `22.04 LTS` (Jammy Jellyfish) · `20.04 LTS` (Focal Fossa) | `apt` | ✅ Fully Supported |
+| **Debian** | `13` (Trixie) · `12` (Bookworm) · `11` (Bullseye) | `apt` | ✅ Fully Supported |
+| **AlmaLinux** | `9` (Emerald Jaguar) · `8` (Cerulean Leopard) | `dnf` | ✅ Fully Supported |
+| **Rocky Linux** | `9` · `8` | `dnf` | ✅ Fully Supported |
+| **CentOS Stream** | `9` · `8` | `dnf` | ✅ Fully Supported |
+| **RHEL** | `9` · `8` | `dnf` | ✅ Fully Supported |
+| **Other `apt` / `dnf` Distros** | Debian/Ubuntu & EL-compatible derivatives (auto-detected) | `apt` / `dnf` | ⚡ Auto-Detected |
 
 ---
 
