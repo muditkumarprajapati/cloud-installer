@@ -399,11 +399,12 @@ render_ui() {
     # Section 3: SECURITY & NETWORKING
     echo -e " ${DARK_GRAY}╭──${NC} ${GOLD}🛡 SECURITY & NETWORKING${NC} ${DARK_GRAY}─────────────────────────────────────────────────╮${NC}"
     echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}13${NC}${BORDER}]${NC} Firewall Shield (UFW/Firewalld) ${BORDER}[${NC}${WHITE}15${NC}${BORDER}]${NC} Live Traffic Monitor             ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}14${NC}${BORDER}]${NC} DDoS Attack Monitor             ${BORDER}[${NC}${CORAL}0${NC}${BORDER}]${NC}  ${CORAL}Exit Session${NC}                     ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}14${NC}${BORDER}]${NC} DDoS Attack Monitor             ${BORDER}[${NC}${WHITE}16${NC}${BORDER}]${NC} ArixShield Lite (XDP/eBPF)       ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}                                       ${BORDER}[${NC}${CORAL}0${NC}${BORDER}]${NC}  ${CORAL}Exit Session${NC}                     ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}╰─────────────────────────────────────────────────────────────────────────────╯${NC}"
 
     echo -e "\n ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
-    echo -ne " ${C1}➜${NC} ${WHITE}Enter Choice${NC} ${GRAY}(0-15):${NC} \033[K"
+    echo -ne " ${C1}➜${NC} ${WHITE}Enter Choice${NC} ${GRAY}(0-16):${NC} \033[K"
 }
 
 # ==============================================================================
@@ -3501,6 +3502,128 @@ install_dev_stack() {
     read -rp "Press [Enter] to return..."
 }
 
+# [16] ARIXSHIELD LITE (XDP / eBPF DDOS MITIGATOR + LIVE GRAPHS)
+manage_arixshield_lite() {
+    while true; do
+        render_page_header "ARIXSHIELD LITE • XDP / eBPF DDOS MITIGATOR"
+
+        local iface
+        iface="$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev"){print $(i+1); exit}}' || ip -o link show up | awk -F': ' '$2 != "lo" {print $2; exit}')"
+        local is_inst="false"
+        local xdp_active="false"
+        [[ -x "/usr/local/bin/arixshield" ]] && is_inst="true"
+        ip link show "$iface" 2>/dev/null | grep -q "xdp" && xdp_active="true"
+
+        echo -e " ${DARK_GRAY}╭──${NC} ${C1}◈ XDP KERNEL FILTER TELEMETRY${NC} ${DARK_GRAY}───────────────────────────────────────────╮${NC}"
+        printf " ${DARK_GRAY}│${NC}  ${GRAY}Interface    :${NC} ${WHITE}%-59s${NC}${DARK_GRAY}│${NC}\n" "${iface:-eth0}"
+        if [[ "$xdp_active" == "true" ]]; then
+            printf " ${DARK_GRAY}│${NC}  ${GRAY}XDP Status   :${NC} ${MINT}● ACTIVE (eBPF NIC Filtering)${NC}%*s${DARK_GRAY}│${NC}\n" 30 ""
+        elif [[ "$is_inst" == "true" ]]; then
+            printf " ${DARK_GRAY}│${NC}  ${GRAY}XDP Status   :${NC} ${GOLD}○ INSTALLED (Detached)${NC}%*s${DARK_GRAY}│${NC}\n" 37 ""
+        else
+            printf " ${DARK_GRAY}│${NC}  ${GRAY}XDP Status   :${NC} ${RED}○ NOT INSTALLED${NC}%*s${DARK_GRAY}│${NC}\n" 44 ""
+        fi
+        echo -e " ${DARK_GRAY}╰────────────────────────────────────────────────────────────────────────────╯${NC}"
+        echo -e ""
+        echo -e "   ${C1}[1]${NC} ${WHITE}Install & Attach ArixShield Lite${NC}    ${C2}[4]${NC} ${WHITE}Whitelist / Blacklist IP${NC}"
+        echo -e "   ${C1}[2]${NC} ${WHITE}Live Packet & Mitigation Graphs${NC}     ${C2}[5]${NC} ${WHITE}Configure PPS Limits & Reload${NC}"
+        echo -e "   ${C1}[3]${NC} ${WHITE}Attach / Detach XDP Filter${NC}          ${DARK_GRAY}[0]${NC} ${GRAY}Back to Main Menu${NC}"
+        echo -e ""
+        echo -e " ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
+        echo -ne " ${C1}➜${NC} ${WHITE}Select Action${NC} ${GRAY}(0-5):${NC} "
+
+        local ax_opt
+        read -r ax_opt || true
+        case "$ax_opt" in
+            1)
+                require_root || continue
+                echo -e "\n${P1}⚙ Installing ArixShield Lite (XDP/eBPF)...${NC}"
+                bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/arixshield-lite/main/install.sh) || true
+                read -rp "Press [Enter] to continue..."
+                ;;
+            2)
+                if [[ "$is_inst" == "true" ]]; then
+                    /usr/local/bin/arixshield monitor
+                else
+                    echo -e "\n${GOLD}⚠ ArixShield Lite not installed yet — showing live NIC PPS/Mbps sparkline (Ctrl+C to exit)...${NC}"
+                    sleep 1
+                    local prev_p prev_b
+                    prev_p="$(cat "/sys/class/net/${iface}/statistics/rx_packets" 2>/dev/null || echo 0)"
+                    prev_b="$(cat "/sys/class/net/${iface}/statistics/rx_bytes" 2>/dev/null || echo 0)"
+                    local hist=()
+                    trap 'break' INT
+                    for _ in {1..30}; do
+                        sleep 1
+                        local cp cb pps mbps
+                        cp="$(cat "/sys/class/net/${iface}/statistics/rx_packets" 2>/dev/null || echo 0)"
+                        cb="$(cat "/sys/class/net/${iface}/statistics/rx_bytes" 2>/dev/null || echo 0)"
+                        pps=$((cp - prev_p)); [[ $pps -lt 0 ]] && pps=0
+                        mbps="$(awk "BEGIN {printf \"%.2f\", ((${cb} - ${prev_b}) * 8) / 1000000}")"
+                        prev_p="$cp"; prev_b="$cb"
+                        hist+=("$pps")
+                        [[ ${#hist[@]} -gt 24 ]] && hist=("${hist[@]:1}")
+                        clear
+                        echo -e "${C1}◆ LIVE NIC TRAFFIC GRAPH (${iface})${NC} ${GRAY}(Ctrl+C to stop)${NC}"
+                        echo -e "  ${WHITE}RX PPS:${NC} ${MINT}${pps}/s${NC}   ${WHITE}Bandwidth:${NC} ${C2}${mbps} Mbps${NC}"
+                        echo -e "  ${GRAY}Recent PPS:${NC} ${hist[*]}"
+                    done
+                    trap - INT
+                    read -rp "Press [Enter] to continue..."
+                fi
+                ;;
+            3)
+                require_root || continue
+                if [[ "$is_inst" != "true" ]]; then
+                    echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
+                    sleep 1.5; continue
+                fi
+                if [[ "$xdp_active" == "true" ]]; then
+                    /usr/local/bin/arixshield detach
+                else
+                    /usr/local/bin/arixshield attach
+                fi
+                read -rp "Press [Enter] to continue..."
+                ;;
+            4)
+                require_root || continue
+                if [[ "$is_inst" != "true" ]]; then
+                    echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
+                    sleep 1.5; continue
+                fi
+                echo -e "   ${C1}[1]${NC} Whitelist IP   ${C2}[2]${NC} Blacklist IP   ${GRAY}[3]${NC} Unblock IP"
+                read -rp "Choose [1-3]: " acl_c
+                read -rp "Enter IPv4 Address: " acl_ip
+                if [[ -n "$acl_ip" ]]; then
+                    case "$acl_c" in
+                        1) /usr/local/bin/arixshield whitelist "$acl_ip" ;;
+                        2) /usr/local/bin/arixshield blacklist "$acl_ip" ;;
+                        3) /usr/local/bin/arixshield unblock "$acl_ip" ;;
+                    esac
+                fi
+                read -rp "Press [Enter] to continue..."
+                ;;
+            5)
+                require_root || continue
+                if [[ -f "/etc/arixshield-lite/arixshield.conf" ]]; then
+                    read -rp "UDP PPS Limit per IP [1500]: " u_lim
+                    read -rp "SYN PPS Limit per IP [250]: " s_lim
+                    read -rp "ICMP PPS Limit per IP [30]: " i_lim
+                    [[ -n "$u_lim" ]] && sed -i "s/^UDP_PPS_LIMIT=.*/UDP_PPS_LIMIT=${u_lim}/" /etc/arixshield-lite/arixshield.conf
+                    [[ -n "$s_lim" ]] && sed -i "s/^SYN_PPS_LIMIT=.*/SYN_PPS_LIMIT=${s_lim}/" /etc/arixshield-lite/arixshield.conf
+                    [[ -n "$i_lim" ]] && sed -i "s/^ICMP_PPS_LIMIT=.*/ICMP_PPS_LIMIT=${i_lim}/" /etc/arixshield-lite/arixshield.conf
+                    /usr/local/bin/arixshield reload
+                else
+                    echo -e "\n ${RED}✘ Config not found. Install ArixShield Lite first [1].${NC}"
+                fi
+                read -rp "Press [Enter] to continue..."
+                ;;
+            0|[bB]|[qQ])
+                return
+                ;;
+        esac
+    done
+}
+
 # ==============================================================================
 # MAIN EVENT LOOP (ENTER TO CONFIRM - NO ACCIDENTAL EXECUTION)
 # ==============================================================================
@@ -3528,6 +3651,7 @@ while true; do
         13) setup_firewall; clear ;;
         14) monitor_ddos; clear ;;
         15) monitor_traffic; clear ;;
+        16) manage_arixshield_lite; clear ;;
         0|q|Q)
             echo -e "\n ${P1}● DISCONNECTED${NC}  Session terminated gracefully. Have a great day!\n"
             exit 0
@@ -3537,7 +3661,7 @@ while true; do
             continue
             ;;
         *)
-            echo -e "\n ${RED}✘ Invalid selection '${CHOICE}'!${NC} ${GRAY}Please enter a number between 0 and 15.${NC}"
+            echo -e "\n ${RED}✘ Invalid selection '${CHOICE}'!${NC} ${GRAY}Please enter a number between 0 and 16.${NC}"
             sleep 1.2
             clear
             ;;
