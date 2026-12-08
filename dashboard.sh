@@ -3530,13 +3530,13 @@ manage_arixshield_lite() {
         local auto_label="${MINT}ON${NC}"
         [[ "$auto_mit" == "0" ]] && auto_label="${GOLD}OFF (Monitor)${NC}"
 
-        echo -e "   ${C1}[1]${NC} ${WHITE}Install & Attach ArixShield Lite${NC}    ${C2}[4]${NC} ${WHITE}Whitelist / Blacklist IP${NC}"
-        echo -e "   ${C1}[2]${NC} ${WHITE}Live Packet & Mitigation Graphs${NC}     ${C2}[5]${NC} ${WHITE}Configure PPS Limits & Reload${NC}"
-        echo -e "   ${C1}[3]${NC} ${WHITE}Attach / Detach XDP Filter${NC}          ${C2}[6]${NC} ${WHITE}Auto-Mitigate:${NC} ${auto_label}"
-        echo -e "   ${DARK_GRAY}[0]${NC} ${GRAY}Back to Main Menu${NC}"
+        echo -e "   ${C1}[1]${NC} ${WHITE}Install & Attach ArixShield Lite${NC}    ${RED}[4]${NC} ${WHITE}IP Blacklist (XDP_DROP)${NC}"
+        echo -e "   ${C1}[2]${NC} ${WHITE}Live Packet & Mitigation Graphs${NC}     ${MINT}[5]${NC} ${WHITE}IP Whitelist (XDP_PASS)${NC}"
+        echo -e "   ${C1}[3]${NC} ${WHITE}Attach / Detach XDP Filter${NC}          ${C2}[6]${NC} ${WHITE}Configure PPS Limits & Reload${NC}"
+        echo -e "   ${DARK_GRAY}[0]${NC} ${GRAY}Back to Main Menu${NC}                   ${C2}[7]${NC} ${WHITE}Auto-Mitigate:${NC} ${auto_label}"
         echo -e ""
         echo -e " ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
-        echo -ne " ${C1}➜${NC} ${WHITE}Select Action${NC} ${GRAY}(0-6):${NC} "
+        echo -ne " ${C1}➜${NC} ${WHITE}Select Action${NC} ${GRAY}(0-7):${NC} "
 
         local ax_opt
         read -r ax_opt || true
@@ -3596,19 +3596,34 @@ manage_arixshield_lite() {
                     echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
                     sleep 1.5; continue
                 fi
-                echo -e "   ${C1}[1]${NC} Whitelist IP   ${C2}[2]${NC} Blacklist IP   ${GRAY}[3]${NC} Unblock IP"
-                read -rp "Choose [1-3]: " acl_c
-                read -rp "Enter IPv4 Address: " acl_ip
-                if [[ -n "$acl_ip" ]]; then
-                    case "$acl_c" in
-                        1) /usr/local/bin/arixshield whitelist "$acl_ip" ;;
-                        2) /usr/local/bin/arixshield blacklist "$acl_ip" ;;
-                        3) /usr/local/bin/arixshield unblock "$acl_ip" ;;
-                    esac
-                fi
+                echo -e "\n   ${RED}[1]${NC} Blacklist IP (Drop)   ${C2}[2]${NC} Unblock IP   ${GRAY}[3]${NC} View Blacklisted IPs"
+                read -rp "Choose [1-3]: " bl_c
+                case "$bl_c" in
+                    1)
+                        read -rp "Enter IPv4 to Blacklist: " bl_ip
+                        [[ -n "$bl_ip" ]] && /usr/local/bin/arixshield blacklist "$bl_ip"
+                        ;;
+                    2)
+                        read -rp "Enter IPv4 to Unblock: " ub_ip
+                        [[ -n "$ub_ip" ]] && /usr/local/bin/arixshield unblock "$ub_ip"
+                        ;;
+                    3)
+                        echo -e " ${WHITE}Configured Blacklist:${NC} $(grep -E '^BLACKLIST_IPS=' /etc/arixshield-lite/arixshield.conf 2>/dev/null | cut -d'"' -f2 || echo 'None')"
+                        ;;
+                esac
                 read -rp "Press [Enter] to continue..."
                 ;;
             5)
+                require_root || continue
+                if [[ "$is_inst" != "true" ]]; then
+                    echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
+                    sleep 1.5; continue
+                fi
+                read -rp "Enter IPv4 to Whitelist (Always XDP_PASS): " wl_ip
+                [[ -n "$wl_ip" ]] && /usr/local/bin/arixshield whitelist "$wl_ip"
+                read -rp "Press [Enter] to continue..."
+                ;;
+            6)
                 require_root || continue
                 if [[ -f "/etc/arixshield-lite/arixshield.conf" ]]; then
                     read -rp "UDP PPS Limit per IP [1500]: " u_lim
@@ -3623,7 +3638,7 @@ manage_arixshield_lite() {
                 fi
                 read -rp "Press [Enter] to continue..."
                 ;;
-            6)
+            7)
                 require_root || continue
                 if [[ "$is_inst" != "true" ]]; then
                     echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
