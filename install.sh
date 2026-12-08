@@ -468,6 +468,84 @@ install_dependencies() {
 }
 
 # ==============================================================================
+# RELEASE SELECTOR (LATEST / SPECIFIC / OLDER VERSION)
+# ==============================================================================
+SELECTED_RELEASE_TAG="latest"
+
+select_pterodactyl_release() {
+    local repo="$1"
+    local label="$2"
+    SELECTED_RELEASE_TAG="latest"
+
+    echo -e "\n ${DARK_GRAY}╭──${NC} ${C1}◈ SELECT ${label^^} VERSION${NC} ${DARK_GRAY}─────────────────────────────────────────────╮${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${C1}[1]${NC} ${WHITE}Latest Stable Release${NC} ${GRAY}(Recommended)${NC}                                 ${DARK_GRAY}│${NC}"
+
+    local tags=()
+    local raw_tags
+    raw_tags="$(curl -fsSL --max-time 6 "https://api.github.com/repos/${repo}/releases?per_page=8" 2>/dev/null | grep -oE '"tag_name":[[:space:]]*"[^"]+"' | cut -d'"' -f4 || true)"
+    if [[ -n "$raw_tags" ]]; then
+        while IFS= read -r t; do
+            [[ -n "$t" ]] && tags+=("$t")
+        done <<< "$raw_tags"
+    fi
+
+    local idx=2
+    for t in "${tags[@]}"; do
+        printf " ${DARK_GRAY}│${NC}  ${C2}[%d]${NC} ${WHITE}%-18s${NC} ${GRAY}(GitHub Release)${NC}%*s${DARK_GRAY}│${NC}\n" "$idx" "$t" 34 ""
+        idx=$((idx + 1))
+        [[ $idx -gt 8 ]] && break
+    done
+
+    echo -e " ${DARK_GRAY}│${NC}  ${GOLD}[C]${NC} ${WHITE}Enter Custom / Older Tag${NC} ${GRAY}(e.g., v1.10.7)${NC}                            ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${DARK_GRAY}[0]${NC} ${GRAY}Cancel / Skip${NC}                                                       ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}╰────────────────────────────────────────────────────────────────────────────╯${NC}"
+    echo -ne " ${C1}➜${NC} ${WHITE}Choose Version${NC} ${GRAY}[1]:${NC} "
+
+    local v_pick
+    read -r v_pick || true
+    v_pick="${v_pick:-1}"
+
+    case "$v_pick" in
+        0|[qQ]|[bB])
+            return 1
+            ;;
+        1)
+            SELECTED_RELEASE_TAG="latest"
+            return 0
+            ;;
+        [cC])
+            read -rp "Enter exact release tag (e.g., v1.11.7 or v1.10.7): " custom_tag
+            if [[ -z "$custom_tag" ]]; then
+                return 1
+            fi
+            [[ "$custom_tag" != v* ]] && custom_tag="v${custom_tag}"
+            SELECTED_RELEASE_TAG="$custom_tag"
+            return 0
+            ;;
+        *)
+            if [[ "$v_pick" =~ ^[0-9]+$ ]] && (( v_pick >= 2 && v_pick < idx )); then
+                SELECTED_RELEASE_TAG="${tags[$((v_pick - 2))]}"
+                return 0
+            fi
+            echo -e " ${RED}✘ Invalid selection, defaulting to latest.${NC}"
+            SELECTED_RELEASE_TAG="latest"
+            return 0
+            ;;
+    esac
+}
+
+release_download_url() {
+    local repo="$1"
+    local asset="$2"
+    local tag="${3:-latest}"
+    if [[ "$tag" == "latest" ]]; then
+        echo "https://github.com/${repo}/releases/latest/download/${asset}"
+    else
+        echo "https://github.com/${repo}/releases/download/${tag}/${asset}"
+    fi
+}
+
+# ==============================================================================
 # SUB-MENU: [1] PTERODACTYL PANEL
 # ==============================================================================
 manage_panel_menu() {
@@ -519,11 +597,15 @@ manage_panel_menu() {
                     echo -e "\n ${RED}✘ Panel is not installed yet.${NC}"
                     sleep 1.5; continue
                 fi
-                echo -e "\n${P1}⚙ Updating Pterodactyl Panel...${NC}"
+                select_pterodactyl_release "pterodactyl/panel" "Pterodactyl Panel" || continue
+                local dl_url
+                dl_url="$(release_download_url "pterodactyl/panel" "panel.tar.gz" "$SELECTED_RELEASE_TAG")"
+                echo -e "\n${P1}⚙ Updating Pterodactyl Panel (${SELECTED_RELEASE_TAG})...${NC}"
                 cd /var/www/pterodactyl
                 php artisan down
-                curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/latest/download/panel.tar.gz
+                curl -fLo panel.tar.gz "$dl_url"
                 tar -xzvf panel.tar.gz >/dev/null 2>&1
+                rm -f panel.tar.gz
                 chmod -R 755 storage/* bootstrap/cache
                 composer install --no-dev --optimize-autoloader --quiet
                 php artisan view:clear
@@ -532,7 +614,7 @@ manage_panel_menu() {
                 chown -R "$WEB_USER":"$WEB_GROUP" /var/www/pterodactyl/*
                 php artisan up
                 systemctl restart pteroq.service 2>/dev/null || true
-                echo -e "\n${MINT}✔ Pterodactyl Panel Updated Successfully!${NC}"
+                echo -e "\n${MINT}✔ Pterodactyl Panel (${SELECTED_RELEASE_TAG}) Updated Successfully!${NC}"
                 read -rp "Press [Enter] to continue..."
                 ;;
             3)
@@ -540,17 +622,21 @@ manage_panel_menu() {
                 echo -e "\n${GOLD}⚠ Reinstalling Pterodactyl Panel while preserving .env configuration...${NC}"
                 read -rp "Are you sure you want to reinstall? [y/N]: " confirm_re
                 if [[ "$confirm_re" =~ ^[Yy]$ ]]; then
+                    select_pterodactyl_release "pterodactyl/panel" "Pterodactyl Panel" || continue
+                    local dl_url
+                    dl_url="$(release_download_url "pterodactyl/panel" "panel.tar.gz" "$SELECTED_RELEASE_TAG")"
                     cd /var/www/pterodactyl
                     cp .env /tmp/pterodactyl_env.bak 2>/dev/null || true
-                    curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/latest/download/panel.tar.gz
+                    curl -fLo panel.tar.gz "$dl_url"
                     tar -xzvf panel.tar.gz >/dev/null 2>&1
+                    rm -f panel.tar.gz
                     cp /tmp/pterodactyl_env.bak .env 2>/dev/null || true
                     chmod -R 755 storage/* bootstrap/cache
                     composer install --no-dev --optimize-autoloader --quiet
                     php artisan migrate --seed --force
                     chown -R "$WEB_USER":"$WEB_GROUP" /var/www/pterodactyl/*
                     systemctl restart pteroq.service nginx "$PHP_FPM_SVC" 2>/dev/null || true
-                    echo -e "\n${MINT}✔ Panel Reinstalled Successfully!${NC}"
+                    echo -e "\n${MINT}✔ Panel (${SELECTED_RELEASE_TAG}) Reinstalled Successfully!${NC}"
                 fi
                 read -rp "Press [Enter] to continue..."
                 ;;
@@ -600,7 +686,7 @@ manage_panel_menu() {
                 case "$adm_opt" in
                     1)
                         local r_user="admin_$(head /dev/urandom | tr -dc a-z0-9 | head -c 4)"
-                        local r_email="${r_user}@arixbyte.cloud"
+                        local r_email="${r_user}@muditkumar.net"
                         local r_pass=$(head /dev/urandom | tr -dc A-Za-z0-9!@#% | head -c 18)
                         cd /var/www/pterodactyl
                         php artisan p:user:make --email="$r_email" --username="$r_user" --name-first="Admin" --name-last="User" --password="$r_pass" --admin=1 --no-interaction
@@ -693,26 +779,32 @@ manage_wings_menu() {
                 ;;
             2)
                 require_root || continue
-                echo -e "\n${P1}⚙ Updating Wings Binary...${NC}"
+                select_pterodactyl_release "pterodactyl/wings" "Pterodactyl Wings" || continue
+                echo -e "\n${P1}⚙ Updating Wings Binary (${SELECTED_RELEASE_TAG})...${NC}"
                 systemctl stop wings 2>/dev/null || true
                 local w_arch="amd64"
                 [[ "$(uname -m)" == "aarch64" ]] && w_arch="arm64"
-                curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_${w_arch}"
+                local w_url
+                w_url="$(release_download_url "pterodactyl/wings" "wings_linux_${w_arch}" "$SELECTED_RELEASE_TAG")"
+                curl -fL -o /usr/local/bin/wings "$w_url"
                 chmod u+x /usr/local/bin/wings
                 systemctl start wings 2>/dev/null || true
-                echo -e "\n${MINT}✔ Wings Binary Updated Successfully!${NC}"
+                echo -e "\n${MINT}✔ Wings Binary (${SELECTED_RELEASE_TAG}) Updated Successfully!${NC}"
                 read -rp "Press [Enter] to continue..."
                 ;;
             3)
                 require_root || continue
-                echo -e "\n${GOLD}⚙ Reinstalling Wings...${NC}"
+                select_pterodactyl_release "pterodactyl/wings" "Pterodactyl Wings" || continue
+                echo -e "\n${GOLD}⚙ Reinstalling Wings (${SELECTED_RELEASE_TAG})...${NC}"
                 systemctl stop wings 2>/dev/null || true
                 local w_arch="amd64"
                 [[ "$(uname -m)" == "aarch64" ]] && w_arch="arm64"
-                curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_${w_arch}"
+                local w_url
+                w_url="$(release_download_url "pterodactyl/wings" "wings_linux_${w_arch}" "$SELECTED_RELEASE_TAG")"
+                curl -fL -o /usr/local/bin/wings "$w_url"
                 chmod u+x /usr/local/bin/wings
                 systemctl restart wings 2>/dev/null || true
-                echo -e "\n${MINT}✔ Wings Reinstalled Successfully!${NC}"
+                echo -e "\n${MINT}✔ Wings (${SELECTED_RELEASE_TAG}) Reinstalled Successfully!${NC}"
                 read -rp "Press [Enter] to continue..."
                 ;;
             4)
@@ -2038,16 +2130,22 @@ manage_single_vps_panel() {
                         ;;
                     Virtualizor)
                         echo -e "${P1}⚙ Fetching official Virtualizor kernel installer...${NC}"
-                        wget -N http://files.virtualizor.com/install.sh 2>/dev/null || true
-                        chmod +x install.sh 2>/dev/null || true
+                        wget -N http://files.virtualizor.com/install.sh -O /tmp/virtualizor-install.sh 2>/dev/null || true
+                        chmod +x /tmp/virtualizor-install.sh 2>/dev/null || true
                         echo -e "${MINT}✔ Executing Virtualizor Automated Setup...${NC}"
-                        ./install.sh email="$ADM_MAIL" kernel=kvm || true
-                        rm -f install.sh
+                        /tmp/virtualizor-install.sh email="$ADM_MAIL" kernel=kvm || true
+                        rm -f /tmp/virtualizor-install.sh
                         echo -e "\n${MINT}✔ Virtualizor Ready! Access Admin at: https://${PUB_IP}:4085${NC}"
                         ;;
                     VirtFusion)
                         echo -e "${P1}⚙ Launching VirtFusion Installer...${NC}"
-                        curl -sSL https://install.virtfusion.com | bash || true
+                        echo -e "   ${C1}[1]${NC} Control Server   ${C2}[2]${NC} Hypervisor Node"
+                        read -rp "Select VirtFusion Role [1]: " vf_role
+                        if [[ "${vf_role:-1}" == "2" ]]; then
+                            curl -sSL https://install.virtfusion.com/hypervisor | bash || true
+                        else
+                            curl -sSL https://install.virtfusion.com/control | bash || true
+                        fi
                         echo -e "\n${MINT}✔ VirtFusion Provisioning Finished! Access at: https://${PUB_IP}${NC}"
                         ;;
                     Convoy)
@@ -2961,6 +3059,10 @@ install_panel() {
     render_page_header "PTERODACTYL PANEL INSTALLATION"
     require_root || return
 
+    select_pterodactyl_release "pterodactyl/panel" "Pterodactyl Panel" || return
+    local PANEL_DL_URL
+    PANEL_DL_URL="$(release_download_url "pterodactyl/panel" "panel.tar.gz" "$SELECTED_RELEASE_TAG")"
+
     read -rp "Enter Fully Qualified Domain Name (e.g., panel.yourdomain.com): " FQDN
     if [[ -z "$FQDN" ]]; then
         echo -e "${RED}✘ Domain cannot be empty! Aborting.${NC}"
@@ -2988,11 +3090,12 @@ install_panel() {
     mariadb -e "GRANT ALL PRIVILEGES ON ppanel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION;" 2>/dev/null || mysql -e "GRANT ALL PRIVILEGES ON ppanel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION;"
     mariadb -e "FLUSH PRIVILEGES;" 2>/dev/null || mysql -e "FLUSH PRIVILEGES;"
 
-    echo -e "${P1}⚙ Downloading Pterodactyl Panel...${NC}"
+    echo -e "${P1}⚙ Downloading Pterodactyl Panel (${SELECTED_RELEASE_TAG})...${NC}"
     mkdir -p /var/www/pterodactyl
     cd /var/www/pterodactyl
-    curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/latest/download/panel.tar.gz
+    curl -fLo panel.tar.gz "$PANEL_DL_URL"
     tar -xzvf panel.tar.gz >/dev/null 2>&1
+    rm -f panel.tar.gz
     chmod -R 755 storage/* bootstrap/cache/
 
     echo -e "${P1}⚙ Configuring Environment (.env)...${NC}"
@@ -3112,8 +3215,18 @@ EOF_NGINX
 
     systemctl restart "$PHP_FPM_SVC" nginx
 
-    echo -e "${P1}⚙ Obtaining SSL Certificate via Let's Encrypt Certbot...${NC}"
-    certbot --nginx -d "${FQDN}" --non-interactive --agree-tos -m "${ADMIN_EMAIL}" --redirect || true
+    echo -e "\n ${C1}◈ SSL / PROXY MODE${NC}"
+    echo -e "   ${C1}[1]${NC} Let's Encrypt Certbot SSL (Direct Domain)"
+    echo -e "   ${C2}[2]${NC} Cloudflare Tunnel / Reverse Proxy (Skip Certbot)"
+    echo -e "   ${GRAY}[3]${NC} Skip SSL for now"
+    read -rp "Select SSL Mode [1]: " SSL_MODE
+    SSL_MODE="${SSL_MODE:-1}"
+    if [[ "$SSL_MODE" == "1" ]]; then
+        echo -e "${P1}⚙ Obtaining SSL Certificate via Let's Encrypt Certbot...${NC}"
+        certbot --nginx -d "${FQDN}" --non-interactive --agree-tos -m "${ADMIN_EMAIL}" --redirect || true
+    else
+        echo -e "${GOLD}⏭ Skipping Certbot SSL setup (configure Cloudflare Tunnel / proxy as needed).${NC}"
+    fi
 
     echo -e "\n${MINT}✔ PTERODACTYL PANEL SUCCESSFULLY INSTALLED!${NC}"
     echo -e " ${WHITE}URL           :${NC} ${C1}https://${FQDN}${NC}"
@@ -3135,7 +3248,8 @@ install_wings() {
         echo -e "${MINT}Docker is already installed.${NC}"
     fi
 
-    echo -e "${P1}⚙ Downloading latest Wings binary...${NC}"
+    select_pterodactyl_release "pterodactyl/wings" "Pterodactyl Wings" || return
+    echo -e "${P1}⚙ Downloading Wings binary (${SELECTED_RELEASE_TAG})...${NC}"
     mkdir -p /etc/pterodactyl
     ARCH="$(uname -m)"
     if [[ "$ARCH" == "x86_64" ]]; then
@@ -3146,7 +3260,9 @@ install_wings() {
         WINGS_ARCH="amd64"
     fi
 
-    curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_${WINGS_ARCH}"
+    local WINGS_DL_URL
+    WINGS_DL_URL="$(release_download_url "pterodactyl/wings" "wings_linux_${WINGS_ARCH}" "$SELECTED_RELEASE_TAG")"
+    curl -fL -o /usr/local/bin/wings "$WINGS_DL_URL"
     chmod u+x /usr/local/bin/wings
 
     echo -e "${P1}⚙ Creating Wings systemd service...${NC}"
@@ -3362,12 +3478,12 @@ install_dev_stack() {
     if [[ "$PKG_MGR" == "apt" ]]; then
         apt-get update -y -qq
         apt-get install -y -qq git curl wget build-essential python3 python3-pip
-        curl -fsSL https://deb.nodesource.com/setup_20.x | bash - >/dev/null 2>&1
+        curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1
         apt-get install -y -qq nodejs
     elif [[ "$PKG_MGR" == "dnf" ]]; then
         dnf groupinstall -y "Development Tools" >/dev/null 2>&1 || true
         dnf install -y git curl wget python3 python3-pip
-        curl -fsSL https://rpm.nodesource.com/setup_20.x | bash - >/dev/null 2>&1
+        curl -fsSL https://rpm.nodesource.com/setup_22.x | bash - >/dev/null 2>&1
         dnf install -y nodejs
     fi
 
