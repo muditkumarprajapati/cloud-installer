@@ -1,13 +1,16 @@
 <div align="center">
 
-# ⚡ ptero-mudit
+# ⚡ Ptero-Mudit — Pterodactyl & Cloud Infrastructure Suite
 
-**All-in-One Pterodactyl, Blueprint & Cloud VPS Infrastructure Suite**  
-*Automated terminal installer, theme engine, and node management dashboard by [Mudit Kumar Prajapati](https://muditkumar.net).*
+**Automated Installer, Theme Engine & VPS Node Management Dashboard**  
+*Built for Pterodactyl Panel, Wings, Blueprint, and Cloud VPS Hosting by [Mudit Kumar Prajapati](https://muditkumar.net)*
 
-[![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20AlmaLinux%20%7C%20Rocky-F25C05?style=for-the-badge&logo=linux&logoColor=white)](#supported-operating-systems)
-[![Bash](https://img.shields.io/badge/Bash-4.0%2B-1D232A?style=for-the-badge&logo=gnubash&logoColor=white)](#quick-start)
-[![Pterodactyl](https://img.shields.io/badge/Pterodactyl-Panel%20%26%20Wings-0F4266?style=for-the-badge&logo=pterodactyl&logoColor=white)](#features--modules)
+<br/>
+
+[![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20AlmaLinux%20%7C%20Rocky-F25C05?style=flat-square&logo=linux&logoColor=white)](#supported-operating-systems)
+[![Bash](https://img.shields.io/badge/Bash-4.0%2B-1D232A?style=flat-square&logo=gnubash&logoColor=white)](#quick-start)
+[![Pterodactyl](https://img.shields.io/badge/Pterodactyl-Panel%20%26%20Wings-0F4266?style=flat-square&logo=pterodactyl&logoColor=white)](#features--modules)
+[![Cloud VPS](https://img.shields.io/badge/VPS%20Panels-Proxmox%20%7C%20VirtFusion%20%7C%20Convoy-2563EB?style=flat-square)](#3-cloud-vps-management-panels)
 
 </div>
 
