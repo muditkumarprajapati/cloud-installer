@@ -26,13 +26,13 @@ bash <(curl -s https://cloud.muditkumar.net/)
 
 ### Alternative (GitHub Direct)
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudit/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/cloud-installer/main/install.sh)
 ```
 
 ### Lightweight Uplink Loader
 Fetches and launches `dashboard.sh` over TLS with automatic dependency checks:
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudit/main/uplink.sh)
+bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/cloud-installer/main/uplink.sh)
 ```
 
 ---
