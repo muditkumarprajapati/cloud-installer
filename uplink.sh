@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# CLOUD INSTALLER & MANAGEMENT SUITE | SECURE UPLINK LOADER
+# MUDIT CLOUD INSTALLER & MANAGEMENT SUITE | SECURE UPLINK LOADER
 # Theme: Obsidian Sapphire / Cyberpunk Titanium (Ultra-Premium Edition)
 # ==============================================================================
 set -euo pipefail
@@ -28,7 +28,7 @@ NC='\033[0m'                # Reset
 # --- CONFIGURATION ---
 PAYLOAD_URL="${PAYLOAD_URL:-https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudit/main/dashboard.sh}"
 VERSION="v1.0.0"
-SYSTEM_CODENAME="ARIX-HYPERION"
+SYSTEM_CODENAME="MUDIT-CLOUD"
 
 # --- SYSTEM DISCOVERY ---
 PUB_IP="$(curl -s --max-time 3 https://api.ipify.org 2>/dev/null || curl -s --max-time 3 https://ifconfig.me 2>/dev/null || echo "127.0.0.1")"
@@ -49,12 +49,12 @@ render_header() {
     echo -e "${P3}  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═════╝    ╚═╝      ╚═╝   ╚══════╝${NC}"
     echo -e "       ${C2}⚡ NEXT-GEN CLOUD INFRASTRUCTURE${NC} ${BORDER}•${NC} ${P1}AUTOMATION PLATFORM${NC}"
     echo -e "       ${DIM}${GRAY}Made with Love ${RED}❤️${NC}${DIM}${GRAY} & Brain ${PINK}🧠${NC}${DIM}${GRAY} by ${WHITE}Mudit${NC}${DIM}${GRAY} @ ${C1}ArixByte Studios${NC}"
-    echo -e "                           ${DIM}${GRAY}ArixByte v1.0.0${NC}"
+    echo -e "                           ${DIM}${GRAY}Mudit Cloud Installer v1.0.0${NC}"
     echo -e ""
 
     # Mathematically Formatted Telemetry Card
     echo -e " ${DARK_GRAY}╭─────────────────────────────────────────────────────────────────────────────╮${NC}"
-    printf " ${DARK_GRAY}│${NC}  ${C1}◆${NC} ${BOLD}${WHITE}%-20s${NC} ${DARK_GRAY}│${NC} ${P1}⚡ ${SYSTEM_CODENAME}${NC}  ${DARK_GRAY}│${NC} ${MINT}● ONLINE${NC} ${DARK_GRAY}(TLS 1.3)${NC}       ${DARK_GRAY}│${NC}\n" "ARIXBYTE UPLINK"
+    printf " ${DARK_GRAY}│${NC}  ${C1}◆${NC} ${BOLD}${WHITE}%-20s${NC} ${DARK_GRAY}│${NC} ${P1}⚡ ${SYSTEM_CODENAME}${NC}  ${DARK_GRAY}│${NC} ${MINT}● ONLINE${NC} ${DARK_GRAY}(TLS 1.3)${NC}       ${DARK_GRAY}│${NC}\n" "MUDIT CLOUD UPLINK"
     printf " ${DARK_GRAY}│${NC}  ${GRAY}Endpoint :${NC} ${WHITE}%-15s${NC}  ${DARK_GRAY}│${NC} ${GRAY}Gateway :${NC} ${WHITE}%-15s${NC}  ${DARK_GRAY}│${NC} ${GRAY}Arch :${NC} ${C2}%-7s${NC}     ${DARK_GRAY}│${NC}\n" "$PUB_IP" "$LOCAL_IP" "$ARCH"
     printf " ${DARK_GRAY}│${NC}  ${GRAY}System   :${NC} ${C2}%-49s${NC}  ${DARK_GRAY}│${NC}\n" "$OS_NAME"
     echo -e " ${DARK_GRAY}╰─────────────────────────────────────────────────────────────────────────────╯${NC}"
@@ -95,7 +95,7 @@ echo -ne "   ${DARK_GRAY}└─${NC} Core Engine Uplink    ${DARK_GRAY}···${N
 PAYLOAD="$(mktemp /tmp/uplink_payload.XXXXXX)"
 trap 'rm -f "$PAYLOAD"' EXIT
 
-if curl -fsSL -A "Arix-Installer-Agent/2.7" -o "$PAYLOAD" "$PAYLOAD_URL"; then
+if curl -fsSL -A "Mudit-Cloud-Installer/1.0" -o "$PAYLOAD" "$PAYLOAD_URL"; then
     echo -e "${P1}AUTHENTICATED (200 OK)${NC}"
 
     echo -e "\n ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"

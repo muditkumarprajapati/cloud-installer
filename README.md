@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Ptero-Mudit — Pterodactyl & Cloud Infrastructure Suite
+# ⚡ Mudit Cloud Installer — Pterodactyl & Cloud Infrastructure Suite
 
 **Automated Installer, Theme Engine & VPS Node Management Dashboard**  
 *Built for Pterodactyl Panel, Wings, Blueprint, and Cloud VPS Hosting by [Mudit Kumar Prajapati](https://muditkumar.net)*
@@ -20,7 +20,11 @@
 
 Run on any supported **Ubuntu**, **Debian**, **AlmaLinux**, **Rocky Linux**, or **RHEL** server as `root`:
 
-### Standalone All-in-One Installer
+```bash
+bash <(curl -s https://cloud.muditkumar.net/)
+```
+
+### Alternative (GitHub Direct)
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/muditkumarprajapati/ptero-mudit/main/install.sh)
 ```

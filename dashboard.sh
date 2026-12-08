@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# CLOUD INSTALLER & MANAGEMENT SUITE | CORE ENGINE
+# MUDIT CLOUD INSTALLER & MANAGEMENT SUITE | CORE ENGINE
 # Theme: Dynamic Theme Engine (Colorful / Clean / Custom Color)
 # Supported OS:
 #   - Ubuntu 20.04, 22.04, 24.04
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 APP_VERSION="v1.0.0"
-SYSTEM_CODENAME="ARIX-HYPERION"
+SYSTEM_CODENAME="MUDIT-CLOUD"
 NC='\033[0m'
 BOLD='\033[1m'
 DIM='\033[2m'
@@ -200,7 +200,7 @@ select_theme() {
     echo -e "\033[38;5;99m  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═════╝    ╚═╝      ╚═╝   ╚══════╝\033[0m"
     echo -e "       \033[38;5;45m⚡ NEXT-GEN CLOUD INFRASTRUCTURE\033[0m \033[38;5;238m•\033[0m \033[38;5;141mAUTOMATION PLATFORM\033[0m"
     echo -e "       \033[2m\033[38;5;244mMade with Love ❤️ & Brain \033[0m\033[38;5;213m🧠\033[0m\033[2m\033[38;5;244m by \033[0m\033[1;38;5;255mMudit\033[0m\033[2m\033[38;5;244m @ \033[0m\033[38;5;51mArixByte Studios\033[0m"
-    echo -e "                           \033[2m\033[38;5;244mArixByte v1.0.0\033[0m"
+    echo -e "                           \033[2m\033[38;5;244mMudit Cloud Installer v1.0.0\033[0m"
     echo -e ""
     echo -e " \033[38;5;239m╭─────────────────────────────────────────────────────────────────────────────╮\033[0m"
     echo -e " \033[38;5;239m│\033[0m                 \033[38;5;51m◈\033[0m \033[1;38;5;255mSELECT YOUR PREFERRED VISUAL EXPERIENCE\033[0m \033[38;5;51m◈\033[0m                 \033[38;5;239m│\033[0m"
@@ -333,7 +333,7 @@ get_metrics
 sleep 0.1
 get_metrics
 
-# --- UNIVERSAL PAGE HEADER (ARIXBYTE BRANDING) ---
+# --- UNIVERSAL PAGE HEADER (MUDIT CLOUD BRANDING) ---
 render_page_header() {
     local title="${1:-OPERATIONS}"
     local ip="${PUB_IP:-${PUBLIC_IP:-127.0.0.1}}"
@@ -347,7 +347,7 @@ render_page_header() {
     echo -e "${P3}  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═════╝    ╚═╝      ╚═╝   ╚══════╝${NC}"
     echo -e "       ${C2}⚡ NEXT-GEN CLOUD INFRASTRUCTURE${NC} ${BORDER}•${NC} ${P1}AUTOMATION PLATFORM${NC}"
     echo -e "       ${DIM}${GRAY}Made with Love ❤️ & Brain ${PINK}🧠${NC}${DIM}${GRAY} by ${WHITE}Mudit${NC}${DIM}${GRAY} @ ${C1}ArixByte Studios${NC}"
-    echo -e "                           ${DIM}${GRAY}ArixByte v1.0.0${NC}"
+    echo -e "                           ${DIM}${GRAY}Mudit Cloud Installer v1.0.0${NC}"
     echo -e ""
     echo -e " ${DARK_GRAY}╭────────────────────────────────────────────────────────────────────────────╮${NC}"
     printf " ${DARK_GRAY}│${NC}  ${C1}▶${NC} ${BOLD}${WHITE}%-42s${NC} ${GRAY}Node:${NC} ${C2}%-23s${NC}${DARK_GRAY}│${NC}\n" "${title:0:42}" "$CURRENT_HOST"
@@ -373,7 +373,7 @@ render_ui() {
     echo -e "${P3}  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═════╝    ╚═╝      ╚═╝   ╚══════╝${NC}"
     echo -e "       ${C2}⚡ NEXT-GEN CLOUD INFRASTRUCTURE${NC} ${BORDER}•${NC} ${P1}AUTOMATION PLATFORM${NC}"
     echo -e "       ${DIM}${GRAY}Made with Love ❤️ & Brain ${PINK}🧠${NC}${DIM}${GRAY} by ${WHITE}Mudit${NC}${DIM}${GRAY} @ ${C1}ArixByte Studios${NC}"
-    echo -e "                           ${DIM}${GRAY}ArixByte v1.0.0${NC}"
+    echo -e "                           ${DIM}${GRAY}Mudit Cloud Installer v1.0.0${NC}"
 
     echo -e " ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
     printf "   ${GRAY}Public IP :${NC} ${WHITE}%-15s${NC}  ${GRAY}Platform :${NC} ${C2}%-25s${NC}  ${GRAY}State :${NC} ${MINT}● ACTIVE${NC}\n" "$PUB_IP" "$OS_PRETTY"
@@ -2342,9 +2342,9 @@ manage_single_vps_panel() {
 # [12] COMING SOON (SURPRISE)
 # ==============================================================================
 coming_soon_surprise() {
-    render_page_header "ARIXBYTE CLOUD LABS • SURPRISE FEATURE"
+    render_page_header "MUDIT CLOUD LABS • SURPRISE FEATURE"
     echo -e " ${DARK_GRAY}╭────────────────────────────────────────────────────────────────────────────╮${NC}"
-    echo -e " ${DARK_GRAY}│${NC}   ${GOLD}⚡ ARIXBYTE AUTONOMOUS CLUSTER MESH & AI HEALING COPILOT${NC}                 ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}   ${GOLD}⚡ MUDIT CLOUD AUTONOMOUS CLUSTER MESH & AI HEALING COPILOT${NC}                 ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}├────────────────────────────────────────────────────────────────────────────┤${NC}"
     echo -e " ${DARK_GRAY}│${NC}                                                                            ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}│${NC}   ${C1}◆ Multi-Region Anycast Mesh Routing${NC}                                     ${DARK_GRAY}│${NC}"
@@ -2448,19 +2448,19 @@ _block_ip() {
         echo -e " ${GOLD}⚠ IP ${ip} is already blocked in iptables DROP chain.${NC}"
         return 0
     fi
-    iptables -I INPUT -s "$ip" -m comment --comment "ArixByte-Block: ${reason}" -j DROP
+    iptables -I INPUT -s "$ip" -m comment --comment "MuditCloud-Block: ${reason}" -j DROP
     echo -e " ${MINT}✔ Successfully blocked IP ${WHITE}${ip}${MINT} via iptables DROP!${NC}"
     mkdir -p /var/log
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] BLOCKED: ${ip} | Reason: ${reason}" >> /var/log/arixbyte-ddos.log 2>/dev/null || true
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] BLOCKED: ${ip} | Reason: ${reason}" >> /var/log/muditcloud-ddos.log 2>/dev/null || true
 }
 
 _unblock_ip() {
     local ip=$1
     if [[ -z "$ip" ]]; then return 1; fi
-    if iptables -D INPUT -s "$ip" -j DROP 2>/dev/null || iptables -D INPUT -s "$ip" -m comment --comment "ArixByte-Block: DDoS Attack / Malicious Flooding" -j DROP 2>/dev/null; then
+    if iptables -D INPUT -s "$ip" -j DROP 2>/dev/null || iptables -D INPUT -s "$ip" -m comment --comment "MuditCloud-Block: DDoS Attack / Malicious Flooding" -j DROP 2>/dev/null; then
         echo -e " ${MINT}✔ IP ${WHITE}${ip}${MINT} successfully unblocked and removed from iptables!${NC}"
         mkdir -p /var/log
-        echo "[$(date '+%Y-%m-%d %H:%M:%S')] UNBLOCKED: ${ip}" >> /var/log/arixbyte-ddos.log 2>/dev/null || true
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] UNBLOCKED: ${ip}" >> /var/log/muditcloud-ddos.log 2>/dev/null || true
     else
         echo -e " ${RED}✘ IP ${ip} not found in iptables DROP rules.${NC}"
     fi
@@ -2475,7 +2475,7 @@ view_active_blacklist() {
     echo -e " ${DARK_GRAY}├────────────────────────────────────────────────────────────────────────────┤${NC}"
 
     local raw_rules
-    raw_rules=$(iptables -L INPUT -v -n --line-numbers 2>/dev/null | grep -E "DROP.*(0.0.0.0/0|ArixByte|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)" || true)
+    raw_rules=$(iptables -L INPUT -v -n --line-numbers 2>/dev/null | grep -E "DROP.*(0.0.0.0/0|MuditCloud|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)" || true)
 
     if [[ -z "$raw_rules" ]]; then
         echo -e " ${DARK_GRAY}│${NC}  ${GRAY}No individual IP addresses are currently blocked in iptables.${NC}            ${DARK_GRAY}│${NC}"
@@ -2489,8 +2489,8 @@ view_active_blacklist() {
             local src=$(echo "$rule" | awk '{print $9}')
             [[ "$src" == "0.0.0.0/0" ]] && src=$(echo "$rule" | awk '{print $8}')
             local comment="Nullrouted"
-            if echo "$rule" | grep -q "ArixByte-Block:"; then
-                comment=$(echo "$rule" | sed -n 's/.*ArixByte-Block: \([^"]*\).*/\1/p')
+            if echo "$rule" | grep -q "MuditCloud-Block:"; then
+                comment=$(echo "$rule" | sed -n 's/.*MuditCloud-Block: \([^"]*\).*/\1/p')
             fi
             ((count++))
             printf " ${DARK_GRAY}│${NC}  ${GOLD}%-6s${NC} ${RED}%-12s${NC} ${CYAN}%-12s${NC} ${WHITE}%-24s${NC} ${GRAY}%-18s${NC} ${DARK_GRAY}│${NC}\n" "$count" "$pkts" "$bytes" "$src" "${comment:0:18}"
@@ -2500,7 +2500,7 @@ view_active_blacklist() {
 
     echo -e " Blacklist Management:"
     echo -e "   ${MINT}[U]${NC} Unblock / Whitelist an IP from this list"
-    echo -e "   ${RED}[F]${NC} Flush All ArixByte Blacklist Rules"
+    echo -e "   ${RED}[F]${NC} Flush All Mudit Cloud Blacklist Rules"
     echo -e "   ${DARK_GRAY}[0]${NC} Return to DDoS Monitor Menu\n"
     read -rp "Select Option [Default 0]: " bl_opt
     case "$bl_opt" in
@@ -2512,14 +2512,14 @@ view_active_blacklist() {
             read -rp "Press [Enter] to continue..."
             ;;
         [fF])
-            read -rp "Are you sure you want to FLUSH all ArixByte drop rules? [y/N]: " confirm_flush
+            read -rp "Are you sure you want to FLUSH all Mudit Cloud drop rules? [y/N]: " confirm_flush
             if [[ "$confirm_flush" =~ ^[Yy]$ ]]; then
                 local del_rules
-                del_rules=$(iptables -L INPUT -n --line-numbers 2>/dev/null | grep "ArixByte-Block" | awk '{print $1}' | tac || true)
+                del_rules=$(iptables -L INPUT -n --line-numbers 2>/dev/null | grep "MuditCloud-Block" | awk '{print $1}' | tac || true)
                 for r_num in $del_rules; do
                     iptables -D INPUT "$r_num" 2>/dev/null || true
                 done
-                echo -e "\n${MINT}✔ All ArixByte threat blacklist rules flushed!${NC}\n"
+                echo -e "\n${MINT}✔ All Mudit Cloud threat blacklist rules flushed!${NC}\n"
             fi
             read -rp "Press [Enter] to continue..."
             ;;
@@ -2551,11 +2551,11 @@ apply_kernel_ddos_hardening() {
 
     echo -e "${P1}⚙ Injecting automated firewall anti-scan & invalid packet filters...${NC}"
     # Drop Invalid TCP Packets
-    iptables -C INPUT -m conntrack --ctstate INVALID -j DROP 2>/dev/null || iptables -I INPUT 1 -m conntrack --ctstate INVALID -m comment --comment "ArixByte-Block: Invalid Packets" -j DROP
+    iptables -C INPUT -m conntrack --ctstate INVALID -j DROP 2>/dev/null || iptables -I INPUT 1 -m conntrack --ctstate INVALID -m comment --comment "MuditCloud-Block: Invalid Packets" -j DROP
     # Drop TCP Null Packets (Port Scanning)
-    iptables -C INPUT -p tcp --tcp-flags ALL NONE -j DROP 2>/dev/null || iptables -I INPUT 2 -p tcp --tcp-flags ALL NONE -m comment --comment "ArixByte-Block: Null Scan" -j DROP
+    iptables -C INPUT -p tcp --tcp-flags ALL NONE -j DROP 2>/dev/null || iptables -I INPUT 2 -p tcp --tcp-flags ALL NONE -m comment --comment "MuditCloud-Block: Null Scan" -j DROP
     # Drop TCP XMAS Packets
-    iptables -C INPUT -p tcp --tcp-flags ALL ALL -j DROP 2>/dev/null || iptables -I INPUT 3 -p tcp --tcp-flags ALL ALL -m comment --comment "ArixByte-Block: XMAS Scan" -j DROP
+    iptables -C INPUT -p tcp --tcp-flags ALL ALL -j DROP 2>/dev/null || iptables -I INPUT 3 -p tcp --tcp-flags ALL ALL -m comment --comment "MuditCloud-Block: XMAS Scan" -j DROP
 
     echo -e " ${MINT}✔ Firewall invalid packet & scan scrubbers active!${NC}\n"
     read -rp "Press [Enter] to return..."
@@ -2717,7 +2717,7 @@ monitor_ddos() {
         echo -e "   ${MINT}[U]${NC}     ${WHITE}Unblock / Whitelist IP${NC}     ${GRAY}(Remove IP from iptables DROP chain)${NC}"
         echo -e "   ${P1}[K]${NC}     ${WHITE}Kernel Anti-DDoS Tuning${NC}    ${GRAY}(Enable SYN Cookies, TCP window hardening)${NC}"
         echo -e "   ${BLUE}[R]${NC}     ${WHITE}Live Auto-Refresh Stream${NC}   ${GRAY}(Continuous real-time graphs and telemetry)${NC}"
-        echo -e "   ${GRAY}[L]${NC}     ${WHITE}Export Incident Log${NC}        ${GRAY}(Write report to /var/log/arixbyte-ddos.log)${NC}"
+        echo -e "   ${GRAY}[L]${NC}     ${WHITE}Export Incident Log${NC}        ${GRAY}(Write report to /var/log/muditcloud-ddos.log)${NC}"
         echo -e "   ${DARK_GRAY}[0]${NC}     ${GRAY}Return to Main Menu${NC}\n"
 
         read -rp "Select Mitigation Action [0-${#detected_ips[@]}, A, M, B, U, K, R, L]: " action_opt
@@ -2804,10 +2804,10 @@ monitor_ddos() {
                 ;;
             [lL])
                 mkdir -p /var/log
-                local log_file="/var/log/arixbyte-ddos.log"
+                local log_file="/var/log/muditcloud-ddos.log"
                 {
                     echo "================================================================="
-                    echo "ARIXBYTE DDOS THREAT INCIDENT REPORT - $(date '+%Y-%m-%d %H:%M:%S')"
+                    echo "MUDIT CLOUD DDOS THREAT INCIDENT REPORT - $(date '+%Y-%m-%d %H:%M:%S')"
                     echo "Primary Interface: ${primary_iface} | Established Sockets: ${total_conns} | SYN: ${syn_count}"
                     echo "Top Remote IPs:"
                     for ((i=0; i<${#detected_ips[@]}; i++)); do
