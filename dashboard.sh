@@ -380,31 +380,30 @@ render_ui() {
     echo -e " ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
     echo -e ""
 
-    # Section 1: ENGINE & NODES
-    echo -e " ${DARK_GRAY}╭──${NC} ${C1} ENGINE & NODES${NC} ${DARK_GRAY}─────────────────────────────────────────────────────────╮${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}1${NC}${BORDER}]${NC}  Pterodactyl Panel               ${BORDER}[${NC}${WHITE}6${NC}${BORDER}]${NC}  phpMyAdmin & MariaDB Stuff       ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}2${NC}${BORDER}]${NC}  Pterodactyl Wings               ${BORDER}[${NC}${WHITE}7${NC}${BORDER}]${NC}  VPS Optimizer                    ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}3${NC}${BORDER}]${NC}  Pterodactyl Themes              ${BORDER}[${NC}${WHITE}8${NC}${BORDER}]${NC}  System & DB Backup               ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}4${NC}${BORDER}]${NC}  Pterodactyl Blueprints          ${BORDER}[${NC}${WHITE}9${NC}${BORDER}]${NC}  Corrupt File & Plugin Scan       ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}5${NC}${BORDER}]${NC}  SSL Certbot & Nginx Proxy       ${BORDER}[${NC}${WHITE}10${NC}${BORDER}]${NC} Pterodactyl Server Usage         ${DARK_GRAY}│${NC}"
+    # Section 1: PTERODACTYL & GAME HOSTING
+    echo -e " ${DARK_GRAY}╭──${NC} ${C1} PTERODACTYL & GAME HOSTING${NC} ${DARK_GRAY}─────────────────────────────────────────────╮${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}1${NC}${BORDER}]${NC}  Pterodactyl Panel               ${BORDER}[${NC}${WHITE}5${NC}${BORDER}]${NC}  Pterodactyl Server Usage         ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}2${NC}${BORDER}]${NC}  Pterodactyl Wings               ${BORDER}[${NC}${WHITE}6${NC}${BORDER}]${NC}  Corrupt File & Plugin Scan       ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}3${NC}${BORDER}]${NC}  Pterodactyl Themes              ${BORDER}[${NC}${WHITE}7${NC}${BORDER}]${NC}  phpMyAdmin & MariaDB Tools       ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}4${NC}${BORDER}]${NC}  Pterodactyl Blueprints          ${BORDER}[${NC}${WHITE}8${NC}${BORDER}]${NC}  Panel & DB Backup                ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}╰─────────────────────────────────────────────────────────────────────────────╯${NC}"
 
     echo -e ""
-    # Section 2: VPS CONTROL
-    echo -e " ${DARK_GRAY}╭──${NC} ${P1} VPS CONTROL${NC} ${DARK_GRAY}────────────────────────────────────────────────────────────╮${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}11${NC}${BORDER}]${NC} VPS Management Panel            ${BORDER}[${NC}${WHITE}12${NC}${BORDER}]${NC} Coming Soon (Surprise)           ${DARK_GRAY}│${NC}"
+    # Section 2: VPS & CLOUD INFRASTRUCTURE
+    echo -e " ${DARK_GRAY}╭──${NC} ${P1} VPS & CLOUD INFRASTRUCTURE${NC} ${DARK_GRAY}─────────────────────────────────────────────╮${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}9${NC}${BORDER}]${NC}  VPS Management Panels           ${BORDER}[${NC}${WHITE}11${NC}${BORDER}]${NC} SSL Certbot & Nginx Proxy        ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}10${NC}${BORDER}]${NC} VPS Optimizer (Swap + BBR)      ${BORDER}[${NC}${WHITE}12${NC}${BORDER}]${NC} Developer Runtime Stack          ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}╰─────────────────────────────────────────────────────────────────────────────╯${NC}"
 
     echo -e ""
-    # Section 3: CLOUD & INFRASTRUCTURES
-    echo -e " ${DARK_GRAY}╭──${NC} ${GOLD}🌐 CLOUD & INFRASTRUCTURES${NC} ${DARK_GRAY}───────────────────────────────────────────────╮${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}13${NC}${BORDER}]${NC} Firewall Shield                 ${BORDER}[${NC}${WHITE}15${NC}${BORDER}]${NC} Traffic Monitor                  ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}14${NC}${BORDER}]${NC} DDoS Attack Monitor             ${BORDER}[${NC}${WHITE}16${NC}${BORDER}]${NC} Runtime Stack                    ${DARK_GRAY}│${NC}"
-    echo -e " ${DARK_GRAY}│${NC}                                       ${BORDER}[${NC}${CORAL}0${NC}${BORDER}]${NC}  ${CORAL}Exit Session${NC}                     ${DARK_GRAY}│${NC}"
+    # Section 3: SECURITY & NETWORKING
+    echo -e " ${DARK_GRAY}╭──${NC} ${GOLD}🛡 SECURITY & NETWORKING${NC} ${DARK_GRAY}─────────────────────────────────────────────────╮${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}13${NC}${BORDER}]${NC} Firewall Shield (UFW/Firewalld) ${BORDER}[${NC}${WHITE}15${NC}${BORDER}]${NC} Live Traffic Monitor             ${DARK_GRAY}│${NC}"
+    echo -e " ${DARK_GRAY}│${NC}  ${BORDER}[${NC}${WHITE}14${NC}${BORDER}]${NC} DDoS Attack Monitor             ${BORDER}[${NC}${CORAL}0${NC}${BORDER}]${NC}  ${CORAL}Exit Session${NC}                     ${DARK_GRAY}│${NC}"
     echo -e " ${DARK_GRAY}╰─────────────────────────────────────────────────────────────────────────────╯${NC}"
 
     echo -e "\n ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
-    echo -ne " ${C1}➜${NC} ${WHITE}Enter Choice${NC} ${GRAY}(0-16):${NC} \033[K"
+    echo -ne " ${C1}➜${NC} ${WHITE}Enter Choice${NC} ${GRAY}(0-15):${NC} \033[K"
 }
 
 # ==============================================================================
@@ -3402,18 +3401,17 @@ while true; do
         2)  manage_wings_menu; clear ;;
         3)  manage_themes_menu; clear ;;
         4)  manage_blueprints_menu; clear ;;
-        5)  manage_ssl; clear ;;
-        6)  install_phpmyadmin; clear ;;
-        7)  optimize_vps; clear ;;
+        5)  monitor_pterodactyl_usage; clear ;;
+        6)  detect_corrupt_files; clear ;;
+        7)  install_phpmyadmin; clear ;;
         8)  backup_panel; clear ;;
-        9)  detect_corrupt_files; clear ;;
-        10) monitor_pterodactyl_usage; clear ;;
-        11) manage_vps_panels; clear ;;
-        12) coming_soon_surprise; clear ;;
+        9)  manage_vps_panels; clear ;;
+        10) optimize_vps; clear ;;
+        11) manage_ssl; clear ;;
+        12) install_dev_stack; clear ;;
         13) setup_firewall; clear ;;
         14) monitor_ddos; clear ;;
         15) monitor_traffic; clear ;;
-        16) install_dev_stack; clear ;;
         0|q|Q)
             echo -e "\n ${P1}● DISCONNECTED${NC}  Session terminated gracefully. Have a great day!\n"
             exit 0
@@ -3423,7 +3421,7 @@ while true; do
             continue
             ;;
         *)
-            echo -e "\n ${RED}✘ Invalid selection '${CHOICE}'!${NC} ${GRAY}Please enter a number between 0 and 16.${NC}"
+            echo -e "\n ${RED}✘ Invalid selection '${CHOICE}'!${NC} ${GRAY}Please enter a number between 0 and 15.${NC}"
             sleep 1.2
             clear
             ;;
