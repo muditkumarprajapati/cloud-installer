@@ -3525,12 +3525,18 @@ manage_arixshield_lite() {
         fi
         echo -e " ${DARK_GRAY}╰────────────────────────────────────────────────────────────────────────────╯${NC}"
         echo -e ""
+        local auto_mit="1"
+        [[ -f "/etc/arixshield-lite/arixshield.conf" ]] && auto_mit="$(grep -E '^AUTO_MITIGATE=' /etc/arixshield-lite/arixshield.conf 2>/dev/null | cut -d'=' -f2 || echo 1)"
+        local auto_label="${MINT}ON${NC}"
+        [[ "$auto_mit" == "0" ]] && auto_label="${GOLD}OFF (Monitor)${NC}"
+
         echo -e "   ${C1}[1]${NC} ${WHITE}Install & Attach ArixShield Lite${NC}    ${C2}[4]${NC} ${WHITE}Whitelist / Blacklist IP${NC}"
         echo -e "   ${C1}[2]${NC} ${WHITE}Live Packet & Mitigation Graphs${NC}     ${C2}[5]${NC} ${WHITE}Configure PPS Limits & Reload${NC}"
-        echo -e "   ${C1}[3]${NC} ${WHITE}Attach / Detach XDP Filter${NC}          ${DARK_GRAY}[0]${NC} ${GRAY}Back to Main Menu${NC}"
+        echo -e "   ${C1}[3]${NC} ${WHITE}Attach / Detach XDP Filter${NC}          ${C2}[6]${NC} ${WHITE}Auto-Mitigate:${NC} ${auto_label}"
+        echo -e "   ${DARK_GRAY}[0]${NC} ${GRAY}Back to Main Menu${NC}"
         echo -e ""
         echo -e " ${BORDER}─────────────────────────────────────────────────────────────────────────────${NC}"
-        echo -ne " ${C1}➜${NC} ${WHITE}Select Action${NC} ${GRAY}(0-5):${NC} "
+        echo -ne " ${C1}➜${NC} ${WHITE}Select Action${NC} ${GRAY}(0-6):${NC} "
 
         local ax_opt
         read -r ax_opt || true
@@ -3614,6 +3620,19 @@ manage_arixshield_lite() {
                     /usr/local/bin/arixshield reload
                 else
                     echo -e "\n ${RED}✘ Config not found. Install ArixShield Lite first [1].${NC}"
+                fi
+                read -rp "Press [Enter] to continue..."
+                ;;
+            6)
+                require_root || continue
+                if [[ "$is_inst" != "true" ]]; then
+                    echo -e "\n ${RED}✘ Install ArixShield Lite first [1].${NC}"
+                    sleep 1.5; continue
+                fi
+                if [[ "$auto_mit" == "0" ]]; then
+                    /usr/local/bin/arixshield auto-mitigate on
+                else
+                    /usr/local/bin/arixshield auto-mitigate off
                 fi
                 read -rp "Press [Enter] to continue..."
                 ;;
